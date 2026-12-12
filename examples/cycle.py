@@ -1,4 +1,6 @@
 """Simulación del protocolo, sin invocar LLM ni simular una firma humana."""
+import argparse
+
 from lab.examples import run
 from lab.store import project, save
 from lab.workflow import render, start, state, submit
@@ -53,4 +55,6 @@ def demo(folder):
 
 
 if __name__ == "__main__":
-    print(demo(project("demo-calor")))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("id", nargs="?", default="demo-calor")
+    print(demo(project(parser.parse_args().id)))

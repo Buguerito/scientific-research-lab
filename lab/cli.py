@@ -94,6 +94,8 @@ def dispatch(a):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
         result = dispatch(arguments())
         print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))

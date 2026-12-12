@@ -10,7 +10,7 @@ KINDS = ("demostrado", "numérico", "conjetura", "experimental", "abierto")
 
 
 def read(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def save(path, data):

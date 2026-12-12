@@ -43,7 +43,9 @@ def check(folder):
         lake = executable("lake")
         require(lake, "Lake ausente")
         cmd = [lake, "env", "lean"]
-    prefix = ("import Mathlib\n" if spec["mathlib"] else "") + "set_option autoImplicit false\n"
+    module = spec.get("module", "Mathlib")
+    require(re.fullmatch(r"Mathlib(?:\.[a-zA-Z0-9_]+)*", module), "módulo no válido")
+    prefix = (f"import {module}\n" if spec["mathlib"] else "") + "set_option autoImplicit false\n"
     source = prefix + code + "\nexample : (" + spec["type"] + ") := labResult\n#print axioms labResult\n"
     env = dict(os.environ, PATH=str(Path(lean).parent) + os.pathsep + os.environ["PATH"])
     def run(*args):

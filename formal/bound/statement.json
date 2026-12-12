@@ -1,0 +1,7 @@
+{
+  "original": "Un natural n es al menos dos si y solo si es distinto de cero y de uno.",
+  "type": "∀ n : ℕ, 2 ≤ n ↔ n ≠ 0 ∧ n ≠ 1",
+  "mapping": "ℕ incluye el cero. La proposición cuantifica sobre todos los naturales y exige las dos implicaciones.",
+  "mathlib": true,
+  "module": "Mathlib.Data.Nat.Init"
+}
