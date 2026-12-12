@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,booktabs,xcolor,lmodern}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{153454}
+\definecolor{teal}{HTML}{056C70}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand\refname{\normalsize Referencia}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{teal}#1}\par}
+\begin{document}
+{\small\bfseries\color{teal} SCIENTIFIC RESEARCH LAB \hfill FÍSICA COMPUTACIONAL \quad 01}
+\par{\color{ink}\rule{\linewidth}{0.8pt}}
+{\LARGE\bfseries\color{ink} La difusión revela el error de muestreo\par}
+{\small Nota de reproducción \quad / \quad Evidencia numérica y contraejemplo analítico}
+
+\topic{Pregunta}
+¿Basta evolucionar exactamente cada modo de una transformada discreta para reproducir
+la solución de $u_t=u_{xx}$ en los nodos? Consideramos $u(x,0)=e^{\cos x}$ con
+periodo $2\pi$ en unidades adimensionales. Comparamos tres mallas en $t=0.08$.
+
+\topic{Dos cálculos independientes}
+Con $x_j=2\pi j/N$, $0\le j<N$, calculamos los coeficientes mediante FFT
+\cite{cooley}, multiplicamos el modo $k$ por $e^{-k^2t}$ e invertimos la transformada.
+La referencia se obtiene al expandir la exponencial inicial en serie de Fourier.
+Si $I_m$ es la función de Bessel modificada, truncamos la suma en $m=40$.
+\[
+ u(x,t)= I_0(1)+2\sum_{m\ge1} I_m(1)\,e^{-m^2t}\cos(mx).
+\]
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Nodos & Error máximo nodal & Deriva de la media discreta\\
+\midrule
+8 & $2.2403\times 10^{-4}$ & 0\\
+16 & $2.3646\times 10^{-10}$ & 0\\
+32 & $8.8818\times 10^{-16}$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Los ceros representan las diferencias observadas en doble precisión. Sólo se evaluó
+un instante y un dato inicial. El último error está próximo al redondeo.
+
+\topic{Por qué falla la exactitud universal}
+Con ocho nodos, el modo $5$ y el modo $-3$ coinciden al muestrear. La discretización
+atenúa la contribución del primero por $e^{-9t}$ en lugar de $e^{-25t}$. En $x=0$
+todos los coeficientes $I_m(1)$ son positivos y cada frecuencia se pliega a otra de
+valor absoluto menor o igual. Por ello los errores de plegamiento tienen el mismo
+signo y al menos uno es estrictamente positivo para $t>0$.
+La conservación de la media discreta es compatible con este error.
+
+\medskip
+{\small\color{teal}\textbf{Reproducción}\quad\texttt{python -m lab example physics}
+\hfill NumPy y SciPy}
+\bibliographystyle{unsrt}
+\bibliography{sources}
+\end{document}

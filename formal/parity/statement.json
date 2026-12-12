@@ -1,0 +1,6 @@
+{
+  "original": "Para cada natural n, n+n es par, es decir, existe k natural tal que n+n=2*k.",
+  "type": "∀ n : Nat, ∃ k : Nat, n + n = 2 * k",
+  "mapping": "Nat incluye cero. El testigo es k=n. La igualdad usa multiplicación natural y no presupone paridad.",
+  "mathlib": false
+}
