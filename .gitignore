@@ -1,0 +1,13 @@
+/.venv/
+/.lab/
+/research/
+/.env*
+__pycache__/
+*.pyc
+*.egg-info/
+.lake/
+*.olean
+*.aux
+*.log
+*.bbl
+*.blg
