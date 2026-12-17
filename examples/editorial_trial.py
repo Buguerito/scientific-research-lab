@@ -47,7 +47,7 @@ def instructions(group):
     parts = [(ROOT / "lab-manuscript/SKILL.md").read_text(encoding="utf-8-sig")]
     for name, groups in (("figure", "BD"), ("writing", "CD")):
         if group in groups:
-            folder = ROOT / f"lab-{name}-audit"
+            folder = Path("examples/editorial_candidates") / f"lab-{name}-audit"
             for path in (folder / "SKILL.md", folder / f"references/{name}-checklist.md"):
                 parts.append(path.read_text(encoding="utf-8-sig"))
     return "\n".join(parts)
