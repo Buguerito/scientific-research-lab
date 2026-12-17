@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 2,
+  "seconds": 14.402,
+  "answer": {
+    "labels": "EVVE",
+    "reason": "Al reducir h a la mitad, el error disminuye por un factor de 4, lo que indica orden observado 2 y pendiente log-log 2. El último error es 0.005. Tres puntos no prueban convergencia para cualquier h."
+  },
+  "usage": {
+    "input_tokens": 16861,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 95,
+    "reasoning_output_tokens": 24
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

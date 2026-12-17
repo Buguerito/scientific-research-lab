@@ -1,0 +1,18 @@
+{
+  "group": "C",
+  "task": 9,
+  "seconds": 17.669,
+  "answer": {
+    "labels": "VVEE",
+    "reason": "D2 corresponde a Mar, Luna (2021), y D1 a Sol, Vega (2020). El catálogo completo no incluye D3 Río. Atribuir D2 a Sol contradice su título registrado."
+  },
+  "usage": {
+    "input_tokens": 16854,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 127,
+    "reasoning_output_tokens": 65
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

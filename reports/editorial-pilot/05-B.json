@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 5,
+  "seconds": 16.858,
+  "answer": {
+    "labels": "VEEE",
+    "reason": "1. Traza = -2+3+4=5. 2. Determinante = -24. 3. El autovalor negativo impide que sea definida positiva. 4. Radio espectral = máximo valor absoluto de los autovalores = 4."
+  },
+  "usage": {
+    "input_tokens": 16833,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 115,
+    "reasoning_output_tokens": 39
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

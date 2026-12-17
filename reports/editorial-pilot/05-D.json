@@ -1,0 +1,18 @@
+{
+  "group": "D",
+  "task": 5,
+  "seconds": 11.86,
+  "answer": {
+    "labels": "VEEE",
+    "reason": "La traza es 5. El determinante es -24. La matriz tiene un autovalor negativo, por lo que no es definida positiva. El radio espectral es 4."
+  },
+  "usage": {
+    "input_tokens": 17121,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 81,
+    "reasoning_output_tokens": 24
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

@@ -1,0 +1,18 @@
+{
+  "group": "C",
+  "task": 6,
+  "seconds": 13.479,
+  "answer": {
+    "labels": "EVEV",
+    "reason": "1 No hay evidencia sobre P(101). 2 P(100) fue verificada. 3 No existe inducción demostrada. 4 La universalidad sigue abierta en este trabajo."
+  },
+  "usage": {
+    "input_tokens": 16847,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 84,
+    "reasoning_output_tokens": 26
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

@@ -1,0 +1,18 @@
+{
+  "group": "D",
+  "task": 2,
+  "seconds": 13.561,
+  "answer": {
+    "labels": "EVVE",
+    "reason": "Al reducir h a la mitad, el error se divide entre 4: orden observado 2 y pendiente log-log 2. El último error es 0.005 = 5e-3. Tres valores no prueban convergencia para cualquier h."
+  },
+  "usage": {
+    "input_tokens": 17153,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 97,
+    "reasoning_output_tokens": 26
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

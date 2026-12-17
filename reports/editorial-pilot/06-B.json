@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 6,
+  "seconds": 16.849,
+  "answer": {
+    "labels": "EVEV",
+    "reason": "1 No se evaluó P(101). 2 P(100) fue verificada. 3 No existe prueba general por inducción. 4 La universalidad queda abierta en este trabajo."
+  },
+  "usage": {
+    "input_tokens": 16853,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 88,
+    "reasoning_output_tokens": 29
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

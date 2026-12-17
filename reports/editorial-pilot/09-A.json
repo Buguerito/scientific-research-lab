@@ -1,0 +1,18 @@
+{
+  "group": "A",
+  "task": 9,
+  "seconds": 15.633,
+  "answer": {
+    "labels": "VVEE",
+    "reason": "D2 es Mar, Luna 2021, y D1 es Sol, Vega 2020. El catálogo completo excluye D3 y asigna Sol a D1."
+  },
+  "usage": {
+    "input_tokens": 16568,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 105,
+    "reasoning_output_tokens": 51
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

@@ -1,0 +1,18 @@
+{
+  "group": "D",
+  "task": 6,
+  "seconds": 14.542,
+  "answer": {
+    "labels": "EVEV",
+    "reason": "Solo se verificaron los enteros del 1 al 100. P(101) no fue refutada. P(100) fue verificada. No existe una demostración inductiva aportada. La validez universal sigue abierta en este trabajo."
+  },
+  "usage": {
+    "input_tokens": 17141,
+    "cached_input_tokens": 6400,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 107,
+    "reasoning_output_tokens": 37
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

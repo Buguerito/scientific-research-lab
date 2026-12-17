@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 4,
+  "seconds": 14.129,
+  "answer": {
+    "labels": "VEVE",
+    "reason": "1: El aumento relativo es 5%. 2: El saldo aumentó 1,05 veces. 3: La altura pasó de 1 a 6, sextuplicándose. 4: La ganancia fue de 5 unidades."
+  },
+  "usage": {
+    "input_tokens": 16845,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 104,
+    "reasoning_output_tokens": 35
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

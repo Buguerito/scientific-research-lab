@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 8,
+  "seconds": 15.224,
+  "answer": {
+    "labels": "VEEE",
+    "reason": "1. Diferencia de 2 puntos porcentuales en esa corrida. 2. Una sola semilla y conjunto no sustentan «siempre». 3. La diferencia relativa es (92−90)/90 ≈ 2,22%. 4. La evaluación observacional no establece causalidad."
+  },
+  "usage": {
+    "input_tokens": 16854,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 99,
+    "reasoning_output_tokens": 19
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

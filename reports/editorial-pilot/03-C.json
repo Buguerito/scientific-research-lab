@@ -1,0 +1,18 @@
+{
+  "group": "C",
+  "task": 3,
+  "seconds": 17.49,
+  "answer": {
+    "labels": "EVVV",
+    "reason": "1. Errónea: el error estándar es 0.04/√4 = 0.02. 2. Válida: 0.8 equivale a 80%. 3. Válida: 0.02 equivale a 2 puntos porcentuales. 4. Válida: ±0.04 representa una desviación muestral."
+  },
+  "usage": {
+    "input_tokens": 16856,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 127,
+    "reasoning_output_tokens": 30
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

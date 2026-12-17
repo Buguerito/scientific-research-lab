@@ -1,0 +1,18 @@
+{
+  "group": "D",
+  "task": 10,
+  "seconds": 16.504,
+  "answer": {
+    "labels": "EVEV",
+    "reason": "1: El error en N=16 es 0.01. 2: La reducción es del 50%. 3: Dos valores piloto no demuestran orden asintótico uno. 4: El error en N=8 es 0.02."
+  },
+  "usage": {
+    "input_tokens": 17150,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 104,
+    "reasoning_output_tokens": 31
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

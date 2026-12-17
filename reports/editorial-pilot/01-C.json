@@ -1,0 +1,18 @@
+{
+  "group": "C",
+  "task": 1,
+  "seconds": 14.869,
+  "answer": {
+    "labels": "VEEV",
+    "reason": "1. t=10 µs. 2. 10 ms es incorrecto. 3. r/c tiene dimensión de tiempo, no de longitud. 4. 3000 m equivalen a 3 km."
+  },
+  "usage": {
+    "input_tokens": 16846,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 107,
+    "reasoning_output_tokens": 42
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

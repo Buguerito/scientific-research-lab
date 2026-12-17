@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 3,
+  "seconds": 11.996,
+  "answer": {
+    "labels": "EVVV",
+    "reason": "Con n=4, el error estándar es 0.04/√4=0.02, equivalente a 2 puntos porcentuales. La media es 80%. Las barras ±0.04 representan una desviación estándar muestral, no el error estándar."
+  },
+  "usage": {
+    "input_tokens": 16862,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 100,
+    "reasoning_output_tokens": 27
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

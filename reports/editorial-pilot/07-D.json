@@ -1,0 +1,18 @@
+{
+  "group": "D",
+  "task": 7,
+  "seconds": 17.922,
+  "answer": {
+    "labels": "EVEE",
+    "reason": "La prueba solo cubre r>2M. El horizonte r=2M y r=M quedan fuera del dominio. r=3M sí está incluido. En el dominio probado, g_tt<0."
+  },
+  "usage": {
+    "input_tokens": 17146,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 103,
+    "reasoning_output_tokens": 43
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

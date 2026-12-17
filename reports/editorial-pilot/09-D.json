@@ -1,0 +1,18 @@
+{
+  "group": "D",
+  "task": 9,
+  "seconds": 14.661,
+  "answer": {
+    "labels": "VVEE",
+    "reason": "1 y 2 coinciden con el catálogo. 3 es falsa: el catálogo completo no incluye D3 Río. 4 es falsa: D2 corresponde a Mar; Sol corresponde a D1."
+  },
+  "usage": {
+    "input_tokens": 17144,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 85,
+    "reasoning_output_tokens": 26
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

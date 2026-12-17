@@ -1,0 +1,18 @@
+{
+  "group": "C",
+  "task": 8,
+  "seconds": 14.553,
+  "answer": {
+    "labels": "VEEE",
+    "reason": "1: 92%−90%=2 puntos porcentuales. 2: Una corrida no sustenta «siempre». 3: La diferencia relativa es 2,22% aproximadamente. 4: La evidencia observacional aportada no establece causalidad."
+  },
+  "usage": {
+    "input_tokens": 16850,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 101,
+    "reasoning_output_tokens": 30
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

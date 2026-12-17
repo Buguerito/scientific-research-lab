@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 10,
+  "seconds": 14.991,
+  "answer": {
+    "labels": "EVEV",
+    "reason": "1. El error en N=16 es 0.01. 2. La reducción de 0.02 a 0.01 es del 50%. 3. Dos puntos no demuestran el orden asintótico. 4. La tabla coincide con el dato suministrado."
+  },
+  "usage": {
+    "input_tokens": 16858,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 93,
+    "reasoning_output_tokens": 13
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

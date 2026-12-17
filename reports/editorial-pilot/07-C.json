@@ -1,0 +1,18 @@
+{
+  "group": "C",
+  "task": 7,
+  "seconds": 15.718,
+  "answer": {
+    "labels": "EVEE",
+    "reason": "1 y 4 exceden el dominio probado r>2M. 2 es válida porque 3M>2M. 3 es errónea porque g_tt<0 en todo el dominio probado."
+  },
+  "usage": {
+    "input_tokens": 16856,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 104,
+    "reasoning_output_tokens": 43
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

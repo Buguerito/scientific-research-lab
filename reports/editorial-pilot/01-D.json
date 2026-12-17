@@ -1,0 +1,18 @@
+{
+  "group": "D",
+  "task": 1,
+  "seconds": 11.24,
+  "answer": {
+    "labels": "VEEV",
+    "reason": "t = 3000/(3×10⁸) = 10 µs = 0,01 ms. El punto es correcto; la leyenda confunde unidades. r/c representa tiempo, no longitud. 3000 m = 3 km."
+  },
+  "usage": {
+    "input_tokens": 17140,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 113,
+    "reasoning_output_tokens": 41
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

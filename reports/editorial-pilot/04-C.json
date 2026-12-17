@@ -1,0 +1,18 @@
+{
+  "group": "C",
+  "task": 4,
+  "seconds": 14.215,
+  "answer": {
+    "labels": "VEVE",
+    "reason": "1: (105−100)/100 = 5%. 2: El saldo aumentó a 1,05 veces su valor inicial. 3: La altura pasó de 1 a 6. 4: La ganancia fue de 5 unidades."
+  },
+  "usage": {
+    "input_tokens": 16837,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 117,
+    "reasoning_output_tokens": 45
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

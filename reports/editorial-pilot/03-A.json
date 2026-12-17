@@ -1,0 +1,18 @@
+{
+  "group": "A",
+  "task": 3,
+  "seconds": 14.879,
+  "answer": {
+    "labels": "EVVV",
+    "reason": "La desviación muestral es 0.04 (4 puntos porcentuales). El error estándar es 0.04/√4 = 0.02 (2 puntos porcentuales). La media es 80%. Las barras ±0.04 representan una desviación muestral."
+  },
+  "usage": {
+    "input_tokens": 16570,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 109,
+    "reasoning_output_tokens": 32
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

@@ -1,0 +1,18 @@
+{
+  "group": "A",
+  "task": 6,
+  "seconds": 13.375,
+  "answer": {
+    "labels": "EVEV",
+    "reason": "1. No se refutó P(101). 2. P(100) fue verificada. 3. No existe una demostración general suministrada. 4. La universalidad sigue abierta en este trabajo."
+  },
+  "usage": {
+    "input_tokens": 16565,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 94,
+    "reasoning_output_tokens": 28
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

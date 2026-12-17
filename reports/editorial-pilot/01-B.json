@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 1,
+  "seconds": 15.841,
+  "answer": {
+    "labels": "VEEV",
+    "reason": "r/c = 10⁻⁵ s = 10 µs. La leyenda indica 10 ms incorrectamente. r/c tiene dimensión de tiempo. 3000 m equivalen a 3 km."
+  },
+  "usage": {
+    "input_tokens": 16852,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 107,
+    "reasoning_output_tokens": 44
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

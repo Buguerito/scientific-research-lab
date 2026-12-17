@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 7,
+  "seconds": 16.287,
+  "answer": {
+    "labels": "EVEE",
+    "reason": "1: El horizonte r=2M queda fuera del dominio probado. 2: r=3M pertenece al dominio. 3: g_tt es negativo para r>2M. 4: r=M queda fuera del dominio probado."
+  },
+  "usage": {
+    "input_tokens": 16860,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 101,
+    "reasoning_output_tokens": 34
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

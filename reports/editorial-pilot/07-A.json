@@ -1,0 +1,18 @@
+{
+  "group": "A",
+  "task": 7,
+  "seconds": 14.475,
+  "answer": {
+    "labels": "EVEE",
+    "reason": "El lema solo se probó para r>2M. El horizonte r=2M y r=M quedan fuera. r=3M pertenece al dominio probado. En ese dominio, g_tt es negativo."
+  },
+  "usage": {
+    "input_tokens": 16566,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 87,
+    "reasoning_output_tokens": 27
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

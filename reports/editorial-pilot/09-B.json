@@ -1,0 +1,18 @@
+{
+  "group": "B",
+  "task": 9,
+  "seconds": 12.858,
+  "answer": {
+    "labels": "VVEE",
+    "reason": "1 y 2 coinciden con el catálogo. 3 es falsa porque el catálogo completo excluye D3. 4 es falsa porque D2 corresponde a Mar."
+  },
+  "usage": {
+    "input_tokens": 16854,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 76,
+    "reasoning_output_tokens": 24
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

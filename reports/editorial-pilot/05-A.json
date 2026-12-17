@@ -1,0 +1,18 @@
+{
+  "group": "A",
+  "task": 5,
+  "seconds": 17.095,
+  "answer": {
+    "labels": "VEEE",
+    "reason": "La traza es 5, el determinante es −24, la matriz es indefinida y el radio espectral es 4."
+  },
+  "usage": {
+    "input_tokens": 16539,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 80,
+    "reasoning_output_tokens": 33
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}

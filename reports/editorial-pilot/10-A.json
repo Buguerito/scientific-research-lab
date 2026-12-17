@@ -1,0 +1,18 @@
+{
+  "group": "A",
+  "task": 10,
+  "seconds": 14.589,
+  "answer": {
+    "labels": "EVEV",
+    "reason": "1: El error en N=16 es 0.01. 2: La reducción de 0.02 a 0.01 es del 50%. 3: Dos tamaños no demuestran el orden asintótico. 4: El error en N=8 es 0.02."
+  },
+  "usage": {
+    "input_tokens": 16566,
+    "cached_input_tokens": 15232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 104,
+    "reasoning_output_tokens": 22
+  },
+  "model": "gpt-6-luna",
+  "within_budget": true
+}
