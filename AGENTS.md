@@ -7,3 +7,5 @@ En una investigación de este proyecto actúa como coordinador principal. Usa $l
 - Para antecedentes usa $lab-literature, para experimentos $lab-experiment, para crítica $lab-review, para formalización $lab-lean y para edición $lab-manuscript. Valida referencias y entradas externas antes de ejecutar código. No publiques fuera del equipo ni compartas datos privados sin autorización.
 - Distingue demostrado, numérico, conjetura, experimental y abierto. Ningún LLM certifica una prueba. Jamás firmes la revisión humana ni presentes una laguna como resultado definitivo. Ante un bloqueo detalla lo pendiente y conserva los artefactos.
 - Prueba con `python -m unittest discover -v` y `python -m lab evaluate`. No añadas .lab, research, credenciales, modelos ni cachés a Git.
+
+- En publicación, usa solo las auditorías habilitadas por lab-cycle, dentro del saldo y sin alterar la evidencia. Devuelve los defectos científicos al flujo de revisión.
