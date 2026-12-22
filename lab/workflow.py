@@ -97,6 +97,24 @@ def submit(folder, item):
     require(item["usage"] in ("estimated", "measured") and type(item["tokens"]) is int
             and item["tokens"] > 0, "falta consumo medido o estimado")
     overspent = item["tokens"] > s["remaining"]
+    metrics = item.get("metrics", {})
+    require(isinstance(metrics, dict), "metrics inválido")
+    for name, value in metrics.items():
+        require(name in ("input_tokens", "output_tokens", "agents", "tool_calls", "seconds",
+                         "duplicate_context_bytes", "repeated_tasks") and
+                (type(value) is int or (name == "seconds" and type(value) is float))
+                and 0 <= value < float("inf"), "métrica inválida")
+    if {"input_tokens", "output_tokens"} & metrics.keys():
+        require(item["usage"] == "measured" and
+                metrics["input_tokens"] + metrics["output_tokens"] == item["tokens"],
+                "uso inconsistente")
+    if "tests" in item:
+        tests = item["tests"]
+        require(isinstance(tests, dict) and all(isinstance(tests.get(k), list) and
+                all(isinstance(v, str) and v.strip() for v in tests[k])
+                for k in ("passed", "failed", "skipped")), "registro de pruebas inválido")
+        if stage in ("formal", "publication"):
+            require(not tests["failed"], "pruebas fallidas después del dictamen")
     require(all(item.get(k, "").strip() for k in {
         "hypotheses": ["hypothesis", "falsifier"], "experiment": ["command"],
         "literature": ["limitations"], "counterexamples": ["attack"],
@@ -112,8 +130,16 @@ def submit(folder, item):
                 "faltan métodos distintos")
     if stage in ("derivation", "experiment"):
         require(isinstance(item["claims"], list), "claims debe ser una lista")
-        for c in item["claims"]:
+        available = {f"v{s['iteration']}/derivation.json#/claims/{j}"
+                     for j in range(len(r.get("derivation", {}).get("claims", [])))}
+        for j, c in enumerate(item["claims"]):
             validate(c)
+            deps = c.get("depends_on", [])
+            require(isinstance(deps, list) and all(x in available for x in deps),
+                    "dependencia ausente o futura")
+            available.add(f"v{s['iteration']}/{stage}.json#/claims/{j}")
+            if c["kind"] in ("conjetura", "abierto"):
+                require(c.get("evidence", "").strip(), "indicar fundamento o laguna")
         if stage == "experiment":
             require(item["claims"] or r["derivation"]["claims"], "sin afirmaciones")
     if stage == "counterexamples":
@@ -122,6 +148,8 @@ def submit(folder, item):
         require(item["target"] == s["target"] and item["verdict"] in ("accept", "revise")
                 and isinstance(item["objections"], list), "dictamen no vinculado")
         if item["verdict"] == "accept":
+            require(not any(i.get("tests", {}).get("failed") for i in
+                            [*r.values(), item] if isinstance(i, dict)), "pruebas fallidas")
             require(not item["objections"] and not r["counterexamples"]["refuted"],
                     "resolver objeciones o revisar")
     if stage == "formal":
@@ -150,6 +178,7 @@ def validate_check(ck, results):
     require(report["sha256"] == ck["sha256"] and any(
         c["kind"] == "demostrado" and c["statement"] == report["original"] for c in results),
         "la formalización no corresponde a una afirmación revisada")
+    return report["original"]
 
 
 def render(folder):

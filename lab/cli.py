@@ -13,15 +13,25 @@ from .store import project, read, save
 def arguments():
     parser = argparse.ArgumentParser(prog="python -m lab")
     commands = parser.add_subparsers(required=True, dest="cmd")
+    from .compact import OPS
+    compact = commands.add_parser("compact")
+    compact.add_argument("operation", choices=OPS)
+    compact.add_argument("path", nargs="?")
+    compact.add_argument("query", nargs="?")
+    compact.add_argument("--native", action="store_true")
     new = commands.add_parser("new")
     new.add_argument("id")
     new.add_argument("domain", choices=wf.DOMAINS)
     new.add_argument("question")
     new.add_argument("--mode", choices=wf.MODES, default="quick")
     new.add_argument("--parent")
-    for name in ["submit", "status", "publish"]:
+    for name in ["submit", "status", "publish", "route", "memory"]:
         p = commands.add_parser(name)
         p.add_argument("id")
+        if name == "route":
+            p.add_argument("role")
+        if name == "memory":
+            p.add_argument("--claim")
         if name == "submit":
             p.add_argument("file", type=Path)
             p.add_argument("--events", type=Path)
@@ -44,13 +54,19 @@ def arguments():
 
 
 def dispatch(a):
+    if a.cmd == "compact":
+        from .compact import execute
+        result = execute(a.operation, a.path, a.query, a.native)
+        return {k: result[k] for k in ("backend", "original", "exit_code", "passed", "view")
+                if k in result}
     if a.cmd == "doctor":
         return {"python": sys.version.split()[0],
                 "packages": {p: bool(find_spec(p)) for p in ("numpy", "sympy", "mpmath", "scipy", "torch")},
                 "tools": {p: bool(formal.executable(p)) for p in
                           ("lean", "lake", "wolframscript", "git", "gh", "codex", "pdflatex", "bibtex")},
                 "mathlib_checkout": Path("formal/.lake/packages/mathlib/Mathlib.lean").exists()}
-    if a.cmd in ("new", "status", "submit", "publish"):
+    if a.cmd in ("new", "status", "submit", "publish", "route", "memory"):
+        from .adaptive import memory, recall, recommend, route
         d = project(a.id)
         if a.cmd == "new":
             parent = None
@@ -61,11 +77,21 @@ def dispatch(a):
             item = read(a.file)
             if a.events:
                 from .evaluation import usage
-                item.update(usage="measured", tokens=usage(a.events)["tokens"])
+                stats = usage(a.events)
+                item.update(usage="measured", tokens=stats["tokens"])
+                item.setdefault("metrics", {}).update({k: stats[k] for k in
+                                                       ("input_tokens", "output_tokens")})
             wf.submit(d, item)
         if a.cmd == "publish":
             return wf.render(d)
         result = wf.state(d)
+        if a.cmd == "route":
+            return route(d, result, a.role)
+        if a.cmd == "memory":
+            if a.claim:
+                return recall(d, result, a.claim)
+            return memory(d, result)
+        result["planner"] = recommend(d, result)
         result.pop("records")
         return result
     if a.cmd == "search":
@@ -98,6 +124,10 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     try:
         result = dispatch(arguments())
+        if isinstance(result, dict) and "backend" in result and "original" in result and "view" in result:
+            print(result["backend"], result["original"], result.get("exit_code", ""))
+            print(result["view"])
+            return result.get("exit_code", 0)
         print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
         if isinstance(result, dict) and result.get("result", result).get("passed") is False:
             return 1

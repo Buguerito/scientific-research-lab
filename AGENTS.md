@@ -9,3 +9,11 @@ En una investigación de este proyecto actúa como coordinador principal. Usa $l
 - Prueba con `python -m unittest discover -v` y `python -m lab evaluate`. No añadas .lab, research, credenciales, modelos ni cachés a Git.
 
 - En publicación, usa solo las auditorías habilitadas por lab-cycle, dentro del saldo y sin alterar la evidencia. Devuelve los defectos científicos al flujo de revisión.
+
+## Coordinación adaptativa
+
+- Compact Operations Layer. El PI usa planner.tools sin delegar lecturas rutinarias. Reutiliza memory y fragmentos verificados. Para código extenso o diagnósticos consulta `python -m lab compact --help` y [la política](docs/compact.md). Prefiere el lector nativo para consultas breves. Registra ruta y huella del original en la entrega. El revisor comprueba el original antes de aceptar. Conserva permisos y límites.
+
+- PLAN → ROUTE → EXECUTE → VERIFY → PERSIST → RELEASE. Consulta planner en status. Ante stop detén el lote y revisa saldo o progreso. Usa como máximo batch hilos y paraleliza solo métodos independientes cuando compense la espera. Respeta los roles obligatorios y el esfuerzo configurado si es fijo.
+- Ejecuta `python -m lab route ID ROL` para cada hilo nuevo sin historial. Añade solo restricciones esenciales y fragmentos imprescindibles por referencia. En métodos asigna una vía distinta por hilo. Al revisor no le pases votos ni informes previos. Consolida las entregas, verifica controles, ejecuta submit y libera los hilos sin reutilizarlos.
+- Registra tests con listas passed, failed y skipped de comandos y resultados o motivos. Diagnostica la causa antes de corregir. Para conjetura y abierto incluye evidence con fundamento o laguna. Usa `python -m lab memory ID` para reanudar. Consulta [el protocolo](docs/adaptive.md) para dependencias y telemetría.

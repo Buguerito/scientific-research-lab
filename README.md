@@ -1,18 +1,22 @@
 # Scientific Research Lab
 
-Laboratorio personal para investigar en Codex y conservar un expediente reproducible por pregunta. El coordinador nativo delega en diez perfiles. Python registra las decisiones, comprueba invariantes y genera el manuscrito local. Puedes ejecutar los experimentos, buscar en la biblioteca y probar el protocolo sin una cuenta de API.
+Laboratorio multiagente para investigar problemas de matemáticas, física, inteligencia artificial y finanzas cuantitativas con Codex. Cada pregunta tiene un expediente local que vincula hipótesis, métodos, resultados, objeciones y evidencia. Diez perfiles especializados colaboran bajo un presupuesto explícito.
+
+Puedes ejecutar ejemplos y pruebas con Python 3.12 sin una cuenta de API. La delegación requiere Codex. Lean 4 es opcional para los controles formales. El laboratorio mantiene la revisión humana de la correspondencia entre una prueba y su enunciado científico.
 
 [Análisis de openai/math](docs/openai-math.md) · [Nota de física en PDF](examples/paper/main.pdf) · [Revisión adversarial](docs/revision-fisica.md) · [Evaluación de referencia](reports/evaluation.json)
 
-## Empezar en Windows
+## Qué puedes probar
 
-Abre **la carpeta que contiene este README** como proyecto de Codex. Revisa [AGENTS.md](AGENTS.md) y [.codex/config.toml](.codex/config.toml). Para cargar la configuración local, Codex requiere que confíes en el proyecto. Usa una sesión nueva después de habilitarla. En este equipo se preparó un entorno local. Desde esta carpeta puedes usar directamente:
+| Función | Cómo se usa | Evidencia y límites |
+|---|---|---|
+| [Planificación adaptativa](docs/adaptive.md) | `status` recomienda presupuesto y concurrencia, `route` prepara el contexto de cada rol y `memory` recupera resultados | Los cuatro controles conservaron sus huellas. La simulación local no mide ahorro de tokens. |
+| [Lecturas compactas](docs/compact.md) | `compact` guarda el original y verifica las líneas seleccionadas. COPS es opcional y tiene licencia de uso no comercial. | En seis tareas por grupo se obtuvieron 5/6 aciertos científicos con ambos métodos. La política final reserva COPS para fragmentos largos. |
+| [Auditorías editoriales](docs/editorial-pilot.md) | Las dos candidatas se conservan fuera del directorio de skills activas | En 40 ejecuciones no mejoraron la detección de defectos y consumieron más tokens. |
 
-```powershell
-.\.venv\Scripts\python.exe -m lab doctor
-.\.venv\Scripts\python.exe -m lab example physics
-.\.venv\Scripts\python.exe -m lab evaluate
-```
+## Instalación
+
+Abre la raíz del repositorio en Codex. Revisa [AGENTS.md](AGENTS.md) y [.codex/config.toml](.codex/config.toml) antes de confiar en el proyecto. Comprueba que los modelos de los perfiles estén disponibles en tu cuenta. Para trabajar solo con Python puedes continuar en una terminal.
 
 En una copia nueva usa Python 3.12 con SQLite FTS5 y Git. Los comandos siguientes utilizan uv. En Windows conviene una ruta corta para trabajar con Lake.
 
@@ -28,6 +32,18 @@ python -m lab evaluate
 ```
 
 También sirven `python -m venv .venv` y, tras activar el entorno, `python -m pip install -r requirements.txt`. En Linux o macOS activa con `source .venv/bin/activate`. En Windows, si el sistema bloquea la activación usa la ruta directa al ejecutable. Los comandos posteriores suponen el entorno activo.
+
+## Demostración local sin llamadas a modelos
+
+Con el entorno activo, ejecuta un experimento de la ecuación del calor y consulta su expediente simulado.
+
+```powershell
+python -m examples.cycle demo-calor
+python -m lab memory demo-calor
+python -m lab compact symbol lab/workflow.py submit --native
+```
+
+El primer comando genera `research/demo-calor/v1/manuscript.md`. Para repetir la demostración elige un identificador nuevo. Los directorios `research/` y `.lab/` quedan fuera de Git. Los pilotos que invocan Codex consumen tokens y se ejecutan por separado.
 
 ## Primera investigación
 
@@ -51,7 +67,7 @@ python -m lab status calor-bessel
 python -m lab publish calor-bessel
 ```
 
-`new` y `submit` son operaciones locales. La invocación de agentes ocurre al trabajar dentro de Codex. Para ensayar las diez etapas sin gastar tokens, ejecuta `python -m examples.cycle` una vez. Usa respuestas predefinidas y un experimento real, claramente identificados en el documento. En la copia preparada ya existe `research/demo-calor/v1/manuscript.md`. Ese directorio se excluye de Git. Para repetirlo usa `python -m examples.cycle otra-demostracion` con un nombre nuevo.
+`new` y `submit` son operaciones locales. La invocación de agentes ocurre al trabajar dentro de Codex. Para ensayar las diez etapas sin gastar tokens, ejecuta `python -m examples.cycle` una vez. Usa respuestas predefinidas y un experimento real, claramente identificados en el documento.
 
 ## Arquitectura y presupuesto
 

@@ -20,10 +20,16 @@ def usage(path):
             if e.get("type") == "turn.completed":
                 rows.append(e["usage"])
     require(rows, "sin eventos turn.completed")
+    require(all(type(u.get(k, 0)) is int and u.get(k, 0) >= 0 for u in rows
+                for k in ("input_tokens", "output_tokens", "cached_input_tokens"))
+            and all(u.get("cached_input_tokens", 0) <= u["input_tokens"] for u in rows),
+            "telemetría inválida")
     total = sum(u["input_tokens"] + u["output_tokens"] for u in rows)
     cache = sum(u.get("cached_input_tokens", 0) for u in rows)
     require(total >= cache >= 0 and total > 0, "telemetría inválida")
-    return {"tokens": total, "cached_input": cache, "turns": len(rows)}
+    return dict(tokens=total, cached_input=cache, turns=len(rows),
+                input_tokens=sum(u["input_tokens"] for u in rows),
+                output_tokens=sum(u["output_tokens"] for u in rows))
 
 
 def bibliography():

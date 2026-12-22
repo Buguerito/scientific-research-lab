@@ -1,0 +1,38 @@
+[
+  {
+    "answer": "118",
+    "backend": "native",
+    "calls": 0,
+    "chars": 1734,
+    "correct": true,
+    "group": "A",
+    "seconds": 14.774537500001315,
+    "sha256": "2a5bf6e7bb1db1cda5946f78cd39d32653d3d1e98ca406e5d97feb9fafd2fcc9",
+    "tool_seconds": 0.009276900000259047,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 15232,
+      "input_tokens": 17001,
+      "output_tokens": 8,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "answer": "118",
+    "backend": "cops",
+    "calls": 0,
+    "chars": 1499,
+    "correct": true,
+    "group": "B",
+    "seconds": 5.808312400000432,
+    "sha256": "2a5bf6e7bb1db1cda5946f78cd39d32653d3d1e98ca406e5d97feb9fafd2fcc9",
+    "tool_seconds": 0.4903231999996933,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 9856,
+      "input_tokens": 15769,
+      "output_tokens": 8,
+      "reasoning_output_tokens": 0
+    }
+  }
+]
