@@ -5,7 +5,7 @@ from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
-from examples.cycle import fixture
+from examples.cycle import fixture, verify_fixture
 from lab.examples import run
 from lab.workflow import start, state, submit
 
@@ -18,6 +18,7 @@ def trial(adaptive):
         start(folder, "Heat equation, exp(cos x), t=0.08", "quick", "physics")
         s = state(folder)
         while s["stage"] != "done":
+            verify_fixture(folder,s,runs["physics"]["result"]["linf"])
             if adaptive:
                 from lab.adaptive import route
                 for role in s["roles"]:

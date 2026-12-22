@@ -42,6 +42,17 @@ def fixture(status, errors):
     return delivery(status, **steps[status["stage"]])
 
 
+def verify_fixture(folder,s,errors):
+    """One real monotonicity check for the example; tests use a synthetic series."""
+    from lab.verification import run as verify
+    from lab.verification.numerical import convergence
+    if s["stage"]=="counterexamples":
+        verify(folder.name,convergence,case_folder=folder,
+               claim_id=f"v{s['iteration']}/experiment.json#/claims/0",
+               domain="N=8,16,32",assumptions="Errores positivos; paso proporcional a 1/N",
+               errors=errors if len(errors) else [4.,2.,1.],steps=[1/8,1/16,1/32],min_order=1e-12)
+
+
 def demo(folder):
     start(folder, "¿Cómo cambia el error para uₜ = uₓₓ con dato exp(cos x) a t = 0.08?", "quick", "physics")
     a, b = run("physics"), run("physics")
@@ -50,6 +61,7 @@ def demo(folder):
     save(folder / "data.json", a)
     s = state(folder)
     while s["stage"] != "done":
+        verify_fixture(folder,s,a["result"]["linf"])
         s = submit(folder, fixture(s, a["result"]["linf"]))
     return render(folder)
 

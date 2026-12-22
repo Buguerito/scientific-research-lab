@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from examples.cycle import fixture
+from examples.cycle import fixture, verify_fixture
 from lab.adaptive import memory, recommend, route, recall
 from lab.workflow import start, state, submit
 
@@ -17,6 +17,7 @@ class AdaptiveTests(unittest.TestCase):
     def advance(self, stage):
         s = state(self.d)
         while s["stage"] != stage:
+            verify_fixture(self.d,s,[])
             s = submit(self.d, fixture(s, []))
         return s
 
