@@ -10,6 +10,8 @@ Puedes ejecutar ejemplos y pruebas con Python 3.12 sin una cuenta de API. La del
 
 | Función | Cómo se usa | Evidencia y límites |
 |---|---|---|
+| [Grafo de evidencia](docs/evidence.md) | `python -m lab graph ID pending`, `links`, `impact` y `export` | Índice SQLite por proyecto y vistas Markdown. Mantiene separadas la evidencia, la aceptación histórica y la reutilización. |
+| [Verificación científica](docs/verification.md) | `uv run --locked python -m lab.verification control` | Registra controles simbólicos, numéricos y espectrales sin modificar afirmaciones ni aprobaciones humanas. |
 | [Planificación adaptativa](docs/adaptive.md) | `status` recomienda presupuesto y concurrencia, `route` prepara el contexto de cada rol y `memory` recupera resultados | Los cuatro controles conservaron sus huellas. La simulación local no mide ahorro de tokens. |
 | [Lecturas compactas](docs/compact.md) | `compact` guarda el original y verifica las líneas seleccionadas. COPS es opcional y tiene licencia de uso no comercial. | En seis tareas por grupo se obtuvieron 5/6 aciertos científicos con ambos métodos. La política final reserva COPS para fragmentos largos. |
 | [Auditorías editoriales](docs/editorial-pilot.md) | Las dos candidatas se conservan fuera del directorio de skills activas | En 40 ejecuciones no mejoraron la detección de defectos y consumieron más tokens. |
@@ -23,15 +25,14 @@ En una copia nueva usa Python 3.12 con SQLite FTS5 y Git. Los comandos siguiente
 ```powershell
 git clone https://github.com/Buguerito/scientific-research-lab.git
 Set-Location scientific-research-lab
-uv venv --python 3.12
-uv pip install -r requirements.txt
-.\.venv\Scripts\Activate.ps1
-python -m lab doctor
-python -m unittest discover -v
-python -m lab evaluate
+uv sync --locked --python 3.12
+uv run --locked python -m lab doctor
+uv run --locked --group test python -m unittest discover -v
+uv run --locked --group test python -m pytest -q
+uv run --locked python -m lab evaluate
 ```
 
-También sirven `python -m venv .venv` y, tras activar el entorno, `python -m pip install -r requirements.txt`. En Linux o macOS activa con `source .venv/bin/activate`. En Windows, si el sistema bloquea la activación usa la ruta directa al ejecutable. Los comandos posteriores suponen el entorno activo.
+Si ya tienes paquetes adicionales en .venv, consulta [aislamiento y recuperación](docs/environment.md) antes de sincronizar. Los comandos posteriores suponen el entorno activo o el prefijo `uv run --locked`. Para pip se mantiene requirements.txt generado. Consulta la [auditoría inicial](docs/audit-phase-0.md).
 
 ## Demostración local sin llamadas a modelos
 

@@ -1,6 +1,7 @@
 """Punto de entrada para el coordinador y para ejecuciones manuales."""
 import argparse
 import json
+import sqlite3
 import subprocess
 import sys
 from importlib.util import find_spec
@@ -13,6 +14,12 @@ from .store import project, read, save
 def arguments():
     parser = argparse.ArgumentParser(prog="python -m lab")
     commands = parser.add_subparsers(required=True, dest="cmd")
+    graph = commands.add_parser("graph")
+    graph.add_argument("id")
+    graph.add_argument("action",choices=("sync","add","show","links","impact","pending",
+                                         "search","equivalent","export"))
+    graph.add_argument("value",nargs="?")
+    graph.add_argument("--offset",type=int,default=0)
     from .compact import OPS
     compact = commands.add_parser("compact")
     compact.add_argument("operation", choices=OPS)
@@ -25,6 +32,7 @@ def arguments():
     new.add_argument("question")
     new.add_argument("--mode", choices=wf.MODES, default="quick")
     new.add_argument("--parent")
+    new.add_argument("--contract", type=Path, help="ajustes opcionales del contrato")
     for name in ["submit", "status", "publish", "route", "memory"]:
         p = commands.add_parser(name)
         p.add_argument("id")
@@ -54,6 +62,11 @@ def arguments():
 
 
 def dispatch(a):
+    if a.cmd == "graph":
+        from .evidence import graph
+        if a.action=="add" and not a.value:
+            raise ValueError("indica un JSON de anotaciones")
+        return graph(a.id,a.action,read(Path(a.value)) if a.action=="add" else a.value,a.offset)
     if a.cmd == "compact":
         from .compact import execute
         result = execute(a.operation, a.path, a.query, a.native)
@@ -72,7 +85,8 @@ def dispatch(a):
             parent = None
             if a.parent:
                 parent = dict(id=a.parent, sha256=wf.state(project(a.parent))["parent"])
-            wf.start(d, a.question, a.mode, a.domain, parent)
+            wf.start(d, a.question, a.mode, a.domain, parent,
+                     read(a.contract) if a.contract else None)
         if a.cmd == "submit":
             item = read(a.file)
             if a.events:
@@ -133,7 +147,7 @@ def main():
             return 1
         if isinstance(result, list) and any(r.get("status", "match") != "match" for r in result):
             return 1
-    except (ValueError, OSError, ImportError, KeyError, TypeError, subprocess.SubprocessError) as e:
+    except (ValueError, OSError, ImportError, KeyError, TypeError, sqlite3.Error, subprocess.SubprocessError) as e:
         print(f"Lab — {e}", file=sys.stderr)
         return 2
     return 0

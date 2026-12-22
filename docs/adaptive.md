@@ -1,5 +1,33 @@
 # Coordinación adaptativa del laboratorio
 
+## Formalización progresiva y aceptación
+
+El comando new habitual basta. El expediente guarda los límites y la política en problem.json. El objetivo y el dominio proceden del problema. El criterio de refutación se incorpora al recibir hypotheses. El grafo proyecta el contrato efectivo y el dictamen aceptado guarda una copia y la huella de los informes. Los expedientes antiguos derivan los valores al leerlos, sin volver a sellar archivos. En una investigación en curso puede ser necesario vincular controles antes del siguiente dictamen.
+
+Para un resultado central, un experimento costoso o un manuscrito se puede añadir `--contract ajustes.json` a new. Ejemplo de ajustes parciales para una investigación numérica de riesgo alto
+
+```json
+{"risk":"high","max_attempts":2,"token_limit":60000,"review_budget":9000,"verification_requirements":["NUMERICAL"]}
+```
+
+El modo fija los máximos. Por defecto se permiten rondas del modo más un intento por afirmación y tipo de evidencia, y hasta un quinto del límite de tokens por dictamen dentro del saldo global. El riesgo admite standard, high y critical. Añade assumptions y criteria como listas de textos justificados. Reserva missing_critical para lagunas que impiden proceder. Si el problema ya está sellado, corrige el alcance mediante un sucesor. No deduzcas condiciones de frontera, tolerancias ni supuestos físicos del presupuesto. Para exigir más controles solo a una afirmación, añade verification_requirements a esa entrada de claims. Los requisitos locales se suman a los globales.
+
+1. **L0**. Tras la entrega del especialista, ejecuta los [controles aplicables](verification.md) con entradas justificadas y claim_id. Usa SymPy, mpmath, SciPy, pytest o Hypothesis según la tarea. Una afirmación numérica requiere NUMERICAL y una experimental admite además REGRESSION_TEST o PROPERTY_BASED_TEST. Un control simbólico se exige con SYMBOLIC cuando corresponda. Para FORMAL_PROOF usa checks de Lean en la entrega y la fase formal, solo con Lean disponible y correspondencia del enunciado. Un cálculo numérico nunca certifica una prueba.
+2. **L1**. Consulta status antes de delegar. Un control obligatorio ausente, fallido, no ejecutado o inconcluso bloquea el envío. Examina el original indicado por feedback. Al repetir run aporta change con diagnóstico y modificación concreta y cambia entradas, método o información científica. El motor rechaza solicitudes idénticas. Conserva los intentos en el grafo. Una conjetura o cuestión abierta puede cerrar con incertidumbre explícita si el control inconcluso era opcional.
+3. **L2**. Reserva la revisión independiente para el dictamen científico. Las operaciones rutinarias no requieren revisor. Usa un hilo nuevo y el paquete de route. Revisa supuestos físicos, interpretación matemática, consistencia, bibliografía, reproducción, limitaciones, claridad y originalidad si procede. Usa summary, reproduction, citations y objections, con assessment opcional. Registra incidencias críticas en critical_issues y supuestos injustificados en unjustified_assumptions. No aceptes hasta resolverlos. Un cambio de informes invalida el objetivo revisado.
+4. **L3 y L4**. Reserva razonamiento avanzado disponible para dificultades críticas persistentes o formalización justificada. Agotados los intentos, conserva el bloqueo o la incertidumbre y eleva la decisión. Solo una persona firma human.json. Python comprueba vínculos, límites y estados. El coordinador garantiza el aislamiento del hilo y comprueba que el método, el alcance y los cambios sean científicamente pertinentes.
+
+### Perfiles compartidos
+
+| Trabajo | Perfiles existentes |
+|---|---|
+| Objetivos, criterios y antecedentes | principal_investigator, literature_researcher |
+| Matemática, física y relatividad | mathematical_researcher, theoretical_physicist |
+| Análisis numérico y reproducción | computational_scientist y el especialista de dominio |
+| IA y finanzas cuantitativas | ai_researcher, quantitative_researcher, computational_scientist |
+| Crítica independiente y comprobación formal | adversarial_reviewer, formal_verifier |
+| Manuscrito y comunicación de límites | scientific_writer con evidencia revisada |
+
 ## Alcance y fundamento
 
 El [artículo v2](https://arxiv.org/abs/2611.12304v2) separa la asignación de cómputo de la gestión de caché KV. La [arquitectura del repositorio](https://github.com/mit-han-lab/EvolvingInfra/blob/main/docs/README.md) describe un planificador que estima tiempos por trabajador, referencias por rama y enrutamiento con información de caché y carga. Los cambios entre prefill y decode, las transferencias KV, la memoria compartida de GPU y la decodificación especulativa requieren control del servidor. Codex aquí solo controla encargos y expedientes. Una referencia a una prueba preserva evidencia y no garantiza un acierto de caché. Ninguna cifra de rendimiento del servidor se extrapola al laboratorio.

@@ -12,6 +12,8 @@ En una investigación de este proyecto actúa como coordinador principal. Usa $l
 
 ## Coordinación adaptativa
 
+- Deriva el contrato con los datos disponibles. Pide solo información crítica ausente. Antes de lanzar al revisor ejecuta los controles aplicables con el motor y vincúlalos a cada afirmación. Ante bloqueo consulta planner.feedback y registra el diagnóstico y el cambio antes de reintentar. Para la revisión usa adversarial_reviewer nuevo con fork_turns="none", solo el paquete de route y evidencia original pertinente bajo demanda. Conserva human.json bajo control humano.
+
 - Compact Operations Layer. El PI usa planner.tools sin delegar lecturas rutinarias. Reutiliza memory y fragmentos verificados. Para código extenso o diagnósticos consulta `python -m lab compact --help` y [la política](docs/compact.md). Prefiere el lector nativo para consultas breves. Registra ruta y huella del original en la entrega. El revisor comprueba el original antes de aceptar. Conserva permisos y límites.
 
 - PLAN → ROUTE → EXECUTE → VERIFY → PERSIST → RELEASE. Consulta planner en status. Ante stop detén el lote y revisa saldo o progreso. Usa como máximo batch hilos y paraleliza solo métodos independientes cuando compense la espera. Respeta los roles obligatorios y el esfuerzo configurado si es fijo.

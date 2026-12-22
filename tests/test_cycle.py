@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from examples.cycle import demo, fixture
+from examples.cycle import demo, fixture, verify_fixture
 from lab.workflow import state, submit, start, render
 from lab.store import save
 
@@ -16,6 +16,7 @@ class CycleTests(unittest.TestCase):
         start(self.d, "Pregunta", mode, "physics")
         s = state(self.d)
         while s["stage"] != stage:
+            verify_fixture(self.d,s,[])
             item = fixture(s, [])
             if proof and s["stage"] == "derivation":
                 item["claims"] = [dict(kind="demostrado", statement="1=1",
